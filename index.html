@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Click File — a ballpoint pen, taken apart</title>
+        <meta
+            name="description"
+            content="Open up a retractable ballpoint pen piece by piece, see what each part does, and ask the bench why it clicks. Built on Pollinations."
+        />
+        <meta name="theme-color" content="#10273f" />
+        <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+        <link rel="stylesheet" href="styles.css" />
+        <script
+            defer
+            src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.54/dist/connect.js"
+        ></script>
+        <script type="module" src="app.js"></script>
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="topbar-inner">
+                <a class="brand" href="./" aria-label="Click File home">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 64 64">
+                            <rect
+                                width="64"
+                                height="64"
+                                rx="14"
+                                fill="#e7b34b"
+                            />
+                            <g transform="rotate(35 32 32)">
+                                <rect
+                                    x="28"
+                                    y="7"
+                                    width="8"
+                                    height="12"
+                                    rx="3"
+                                    fill="#10273f"
+                                />
+                                <rect
+                                    x="24"
+                                    y="19"
+                                    width="16"
+                                    height="29"
+                                    rx="5"
+                                    fill="#fffaf0"
+                                    stroke="#10273f"
+                                    stroke-width="2"
+                                />
+                                <path
+                                    d="M26 30h12M26 35h12M26 40h12"
+                                    stroke="#10273f"
+                                    stroke-width="2"
+                                />
+                                <path
+                                    d="M27 48h10l-3 8h-4z"
+                                    fill="#10273f"
+                                />
+                            </g>
+                        </svg>
+                    </span>
+                    <span class="brand-text">
+                        <strong>Click File</strong>
+                        <small>Everyday teardown · No. 01</small>
+                    </span>
+                </a>
+
+                <div class="connect-wrap">
+                    <polli-connect
+                        id="connect"
+                        budget="1"
+                        expiry="7"
+                        models="openai/gpt-5.4-nano"
+                        label="Connect Pollinations"
+                    ></polli-connect>
+                </div>
+            </div>
+        </header>
+
+        <main class="shell">
+            <section class="hero">
+                <div>
+                    <p class="eyebrow">
+                        <span class="eyebrow-dot" aria-hidden="true"></span>
+                        Everyday engineering, opened up
+                    </p>
+                    <h1>A click pen,<br /><span>taken apart.</span></h1>
+                </div>
+                <div class="hero-side">
+                    <p class="lede">
+                        Seven real pieces, one tiny cam, and a spring that
+                        brings the tip home. Open the pen, inspect what each
+                        part does, and ask the bench why it clicks.
+                    </p>
+                    <ul class="hero-facts" aria-label="Pen facts">
+                        <li><strong>7</strong> parts</li>
+                        <li><strong>1</strong> cam</li>
+                        <li><strong>0</strong> invented pieces</li>
+                    </ul>
+                </div>
+            </section>
+
+            <div class="workspace">
+                <section class="bench-card" aria-labelledby="bench-title">
+                    <div class="bench-head">
+                        <div>
+                            <span class="section-label">Blueprint 01</span>
+                            <h2 id="bench-title">Retractable ballpoint pen</h2>
+                        </div>
+                        <button
+                            type="button"
+                            id="explode-toggle"
+                            class="ghost-button"
+                            aria-pressed="true"
+                        >
+                            Slide together
+                        </button>
+                    </div>
+                    <div class="bench-stage">
+                        <span class="stage-note stage-note-top"
+                            >FIG. 01 · EXPLODED</span
+                        >
+                        <span class="stage-note stage-note-bottom"
+                            >SIDE ELEVATION</span
+                        >
+                        <svg
+                            id="pen-svg"
+                            class="pen-svg is-exploded"
+                            viewBox="0 0 360 880"
+                            role="img"
+                            aria-label="Exploded side view of a retractable ballpoint pen: plunger, cam rotor, barrel, clip, spring, refill and nose cone."
+                        >
+                            <defs>
+                                <linearGradient
+                                    id="metal"
+                                    x1="0"
+                                    y1="0"
+                                    x2="1"
+                                    y2="0"
+                                >
+                                    <stop
+                                        offset="0"
+                                        stop-color="#90a2b5"
+                                    />
+                                    <stop
+                                        offset="0.38"
+                                        stop-color="#f3f6f8"
+                                    />
+                                    <stop
+                                        offset="0.65"
+                                        stop-color="#b8c4cf"
+                                    />
+                                    <stop
+                                        offset="1"
+                                        stop-color="#76889b"
+                                    />
+                                </linearGradient>
+                                <linearGradient
+                                    id="gold"
+                                    x1="0"
+                                    y1="0"
+                                    x2="1"
+                                    y2="0"
+                                >
+                                    <stop
+                                        offset="0"
+                                        stop-color="#c78d2d"
+                                    />
+                                    <stop
+                                        offset="0.4"
+                                        stop-color="#f6ce78"
+                                    />
+                                    <stop
+                                        offset="1"
+                                        stop-color="#bb7d24"
+                                    />
+                                </linearGradient>
+                                <linearGradient
+                                    id="barrelGlass"
+                                    x1="0"
+                                    y1="0"
+                                    x2="1"
+                                    y2="0"
+                                >
+                                    <stop
+                                        offset="0"
+                                        stop-color="#f7f1e3"
+                                        stop-opacity="0.16"
+                                    />
+                                    <stop
+                                        offset="0.45"
+                                        stop-color="#fffaf0"
+                                        stop-opacity="0.55"
+                                    />
+                                    <stop
+                                        offset="1"
+                                        stop-color="#9fb0c2"
+                                        stop-opacity="0.22"
+                                    />
+                                </linearGradient>
+                                <linearGradient
+                                    id="ink"
+                                    x1="0"
+                                    y1="0"
+                                    x2="1"
+                                    y2="0"
+                                >
+                                    <stop
+                                        offset="0"
+                                        stop-color="#163f59"
+                                    />
+                                    <stop
+                                        offset="0.5"
+                                        stop-color="#3a8db5"
+                                    />
+                                    <stop
+                                        offset="1"
+                                        stop-color="#163f59"
+                                    />
+                                </linearGradient>
+                            </defs>
+
+                            <g class="axis" aria-hidden="true">
+                                <line
+                                    x1="180"
+                                    y1="12"
+                                    x2="180"
+                                    y2="862"
+                                    stroke="#8fb4d3"
+                                    stroke-opacity="0.28"
+                                    stroke-dasharray="4 7"
+                                />
+                            </g>
+
+                            <g
+                                class="pen-part"
+                                data-part="barrel"
+                                role="button"
+                                tabindex="0"
+                                aria-label="Barrel"
+                            >
+                                <rect
+                                    x="154"
+                                    y="198"
+                                    width="52"
+                                    height="412"
+                                    rx="22"
+                                    fill="url(#barrelGlass)"
+                                    stroke="#f7f1e3"
+                                    stroke-width="3"
+                                />
+                                <path
+                                    d="M164 226v354"
+                                    stroke="#fffaf0"
+                                    stroke-opacity="0.45"
+                                    stroke-width="3"
+                                    stroke-linecap="round"
+                                />
+                                <path
+                                    d="M204 236v330"
+                                    stroke="#0b1d30"
+                                    stroke-opacity="0.35"
+                                    stroke-width="3"
+                                    stroke-linecap="round"
+                                />
+                            </g>
+
+                            <g
+                                class="pen-part"
+                                data-part="clip"
+                                role="button"
+                                tabindex="0"
+                                aria-label="Pocket clip"
+                            >
+                                <path
+                                    d="M206 214h7a11 11 0 0 1 11 11v142a11 11 0 0 1-11 11h-5"
+                                    fill="none"
+                                    stroke="#8fa3b7"
+                                    stroke-width="8"
+                                    stroke-linecap="round"
+                                />
+                                <path
+                                    d="M208 214h5a11 11 0 0 1 11 11v142"
+                                    fill="none"
+                                    stroke="#e8eef3"
+                                    stroke-opacity="0.75"
+                                    stroke-width="2.5"
+                                    stroke-linecap="round"
+                                />
+                            </g>
+
+                            <g
+                                class="pen-part"
+                                data-part="spring"
+                                role="button"
+                                tabindex="0"
+                                aria-label="Spring"
+                            >
+                                <path
+                                    d="M180 520 192 527 168 537 192 547 168 557 192 567 168 577 192 587 168 597 180 604"
+                                    fill="none"
+                                    stroke="url(#metal)"
+                                    stroke-width="4.5"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                            </g>
+
+                            <g
+                                class="pen-part"
+                                data-part="refill"
+                                role="button"
+                                tabindex="0"
+                                aria-label="Refill"
+                            >
+                                <rect
+                                    x="172"
+                                    y="238"
+                                    width="16"
+                                    height="398"
+                                    rx="3"
+                                    fill="#e7dfcf"
+                                    stroke="#0b1d30"
+                                    stroke-width="2.5"
+                                />
+                                <rect
+                                    x="175"
+                                    y="286"
+                                    width="10"
+                                    height="226"
+                                    rx="1.5"
+                                    fill="url(#ink)"
+                                />
+                                <rect
+                                    x="165"
+                                    y="512"
+                                    width="30"
+                                    height="8"
+                                    rx="2.5"
+                                    fill="#d8532f"
+                                    stroke="#0b1d30"
+                                    stroke-width="2"
+                                />
+                                <path
+                                    d="M172 632h16l-4 20h-8z"
+                                    fill="url(#metal)"
+                                    stroke="#0b1d30"
+                                    stroke-width="2"
+                                    stroke-linejoin="round"
+                                />
+                                <circle
+                                    cx="180"
+                                    cy="655"
+                                    r="3.4"
+                                    fill="#e8eef3"
+                                    stroke="#0b1d30"
+                                    stroke-width="1.5"
+                                />
+                            </g>
+
+                            <g
+                                class="pen-part"
+                                data-part="cam"
+                                role="button"
+                                tabindex="0"
+                                aria-label="Cam rotor"
+                            >
+                                <path
+                                    d="M164 184h32v38l-4 6-4-6-4 6-4-6-4 6-4-6-4 6-4-6z"
+                                    fill="url(#gold)"
+                                    stroke="#0b1d30"
+                                    stroke-width="2.5"
+                                    stroke-linejoin="round"
+                                />
+                                <path
+                                    d="M170 184v10M176 184v10M184 184v10M190 184v10"
+                                    stroke="#0b1d30"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                />
+                                <rect
+                                    x="164"
+                                    y="182"
+                                    width="32"
+                                    height="8"
+                                    rx="3"
+                                    fill="#f6ce78"
+                                    stroke="#0b1d30"
+                                    stroke-width="2"
+                                />
+                            </g>
+
+                            <g
+                                class="pen-part"
+                                data-part="plunger"
+                                role="button"
+                                tabindex="0"
+                                aria-label="Plunger"
+                            >
+                                <rect
+                                    x="168"
+                                    y="118"
+                                    width="24"
+                                    height="64"
+                                    rx="5"
+                                    fill="#f8edda"
+                                    stroke="#0b1d30"
+                                    stroke-width="2.5"
+                                />
+                                <path
+                                    d="M172 132h16M172 143h16M172 154h16"
+                                    stroke="#0b1d30"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                />
+                                <rect
+                                    x="160"
+                                    y="92"
+                                    width="40"
+                                    height="26"
+                                    rx="9"
+                                    fill="url(#gold)"
+                                    stroke="#0b1d30"
+                                    stroke-width="2.5"
+                                />
+                            </g>
+
+                            <g
+                                class="pen-part"
+                                data-part="nose"
+                                role="button"
+                                tabindex="0"
+                                aria-label="Nose cone"
+                            >
+                                <path
+                                    d="M154 610h52l-16 74q-1 6-6 6h-8q-5 0-6-6z"
+                                    fill="url(#metal)"
+                                    stroke="#0b1d30"
+                                    stroke-width="2.5"
+                                    stroke-linejoin="round"
+                                />
+                                <path
+                                    d="M158 625h44M163 644h34"
+                                    stroke="#0b1d30"
+                                    stroke-opacity="0.45"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                />
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="bench-foot">
+                        <span id="explode-caption"
+                            >Seven parts pulled apart along one axis.</span
+                        >
+                        <span class="mono" id="inspected-count">0 / 7 inspected</span>
+                    </div>
+                </section>
+
+                <div class="side">
+                    <section class="panel parts-panel" aria-labelledby="parts-heading">
+                        <div class="panel-head">
+                            <div>
+                                <span class="section-label">Open it up</span>
+                                <h2 id="parts-heading">Pick a part</h2>
+                            </div>
+                            <span class="hint">Tap the diagram or list</span>
+                        </div>
+                        <div
+                            id="parts-list"
+                            class="parts-list"
+                            role="group"
+                            aria-label="Pen parts"
+                        ></div>
+                    </section>
+
+                    <article
+                        class="panel detail-panel"
+                        id="detail-panel"
+                        aria-live="polite"
+                    >
+                        <div class="detail-top">
+                            <div>
+                                <span class="section-label" id="detail-zone"
+                                    >Click mechanism</span
+                                >
+                                <h2 id="detail-name">Cam rotor</h2>
+                            </div>
+                            <span class="part-index mono" id="detail-index"
+                                >02 / 07</span
+                            >
+                        </div>
+                        <p class="detail-role" id="detail-role"></p>
+                        <dl class="detail-facts">
+                            <div>
+                                <dt>If it goes missing</dt>
+                                <dd id="detail-missing"></dd>
+                            </div>
+                            <div>
+                                <dt>Bench fact</dt>
+                                <dd id="detail-fact"></dd>
+                            </div>
+                        </dl>
+                    </article>
+
+                    <section class="panel ask-panel" aria-labelledby="ask-heading">
+                        <div class="panel-head">
+                            <div>
+                                <span class="section-label">Bench coach</span>
+                                <h2 id="ask-heading">Ask why it clicks.</h2>
+                            </div>
+                            <span class="ai-pill">Pollinations</span>
+                        </div>
+                        <p class="ask-copy">
+                            Answers stay grounded in the seven parts above. One
+                            short text call from your own balance.
+                        </p>
+                        <div class="suggestions" id="suggestions">
+                            <button type="button" class="chip">
+                                Why does the click stick?
+                            </button>
+                            <button type="button" class="chip">
+                                What retracts the tip?
+                            </button>
+                            <button type="button" class="chip">
+                                What is the ball made of?
+                            </button>
+                        </div>
+                        <form id="ask-form" class="ask-form">
+                            <label class="sr-only" for="ask-input"
+                                >Ask the bench about the pen</label
+                            >
+                            <input
+                                id="ask-input"
+                                type="text"
+                                maxlength="180"
+                                autocomplete="off"
+                                placeholder="Ask about one of the parts…"
+                            />
+                            <button type="submit" id="ask-button">
+                                Ask the bench
+                            </button>
+                        </form>
+                        <div id="ask-error" class="error" hidden></div>
+                        <div id="ask-answer" class="answer" hidden>
+                            <p id="answer-text"></p>
+                            <div id="answer-parts" class="answer-parts"></div>
+                            <span class="answer-meta"
+                                >openai/gpt-5.4-nano · grounded in 7 parts</span
+                            >
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>
+                Built for
+                <a
+                    href="https://github.com/pollinations/pollinations/issues/24040"
+                    target="_blank"
+                    rel="noreferrer"
+                    >Pollinations quest #24040</a
+                >. No backend besides Pollinations; the pen is in the page, not
+                in a database.
+            </p>
+            <a
+                class="polli-badge"
+                href="https://pollinations.ai/?ref=badge"
+                target="_blank"
+                rel="noreferrer"
+            >
+                <img
+                    src="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg"
+                    alt="Made with pollinations.ai"
+                    width="168"
+                    height="40"
+                />
+            </a>
+        </footer>
+    </body>
+</html>
